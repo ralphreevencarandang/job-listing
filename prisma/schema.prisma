@@ -38,9 +38,7 @@ model Session {
   sessionToken String   @unique
   accessToken  String   @unique
   createdAt    DateTime @default(now())
-  updatedAt    DateTime @updatedAt
-
-  //        
+  updatedAt    DateTime @updatedAt        
   user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
 
@@ -80,12 +78,9 @@ model Job {
   description String @db.Text
   salary String?
   posted DateTime @default(now())
-  
   postedBy User @relation("PostedJobs", fields: [postedById], references: [id])
   postedById String
   application Application[]
-
-
 } 
 
 model Application{
@@ -96,7 +91,6 @@ model Application{
   appliedAt DateTime @default(now())
   user User @relation(fields: [userId], references: [id])
   job Job @relation(fields: [jobId], references: [id])
-
   @@unique([jobId, userId])
 
 }
